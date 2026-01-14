@@ -5,7 +5,8 @@ import {
 	FindByIdBaseUseCase,
 	UpdateBaseUseCase,
 } from '@app/use-cases/common'
-import { CreateDto, UpdateDto } from 'src/app/infraestructure/dto'
+
+import { CreateDto, UpdateDto } from '@infra/dto'
 
 import { BaseState } from '../../state'
 

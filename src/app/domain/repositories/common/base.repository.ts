@@ -1,4 +1,4 @@
-import { CreateDto, UpdateDto } from 'src/app/infraestructure/dto'
+import { CreateDto, UpdateDto } from '@infra/dto'
 
 export interface BaseRepository<T> {
 	getAll(filters?: any): Promise<T[]>

@@ -1,6 +1,6 @@
-import { CreateDto } from 'src/app/infraestructure/dto'
-
 import { BaseRepository } from '@domain/repositories'
+
+import { CreateDto } from '@infra/dto'
 
 export abstract class CreateBaseUseCase<T> {
 	constructor(private _repository: BaseRepository<T>) {}
