@@ -9,16 +9,16 @@ export abstract class BaseImpRepository<T> implements BaseRepository<T> {
 	getAll(filter?: any): Promise<T[]> {
 		return this._adapter.getAll(filter)
 	}
-	getOne(id: number): Promise<T> {
+	getOne(id: string): Promise<T> {
 		return this._adapter.getOne(id)
 	}
 	create(payload: CreateDto<T>): Promise<T> {
 		return this._adapter.create(payload)
 	}
-	update(id: number, entity: UpdateDto<T>): Promise<T> {
+	update(id: string, entity: UpdateDto<T>): Promise<T> {
 		return this._adapter.update(id, entity)
 	}
-	delete(id: number): Promise<void> {
+	delete(id: string): Promise<void> {
 		return this._adapter.delete(id)
 	}
 }

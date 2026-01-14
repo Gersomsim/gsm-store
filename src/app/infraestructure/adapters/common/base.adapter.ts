@@ -18,7 +18,7 @@ export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
 		return this.httpClient.get<T[]>(this.urlAPI).filters(filter).execute()
 	}
 
-	getOne(id: number): Promise<T> {
+	getOne(id: string): Promise<T> {
 		return this.httpClient.get<T>(this.urlAPI).execute()
 	}
 
@@ -26,11 +26,11 @@ export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
 		return this.httpClient.post<T>(this.urlAPI).body(payload).execute()
 	}
 
-	update(id: number, entity: UpdateDto<T>): Promise<T> {
+	update(id: string, entity: UpdateDto<T>): Promise<T> {
 		return this.httpClient.put<T>(this.urlAPI).body(entity).execute()
 	}
 
-	delete(id: number): Promise<void> {
+	delete(id: string): Promise<void> {
 		return this.httpClient.delete<void>(this.urlAPI).execute()
 	}
 }
