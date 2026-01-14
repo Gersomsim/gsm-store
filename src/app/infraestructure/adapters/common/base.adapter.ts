@@ -1,6 +1,6 @@
 import { BaseRepository } from '@domain/repositories'
 
-import { CreateDto, UpdateDto } from '../../dto'
+import { CreateDto, IMapperAPI, UpdateDto } from '../../dto'
 import { HttpClient } from '../../http/http.client'
 
 export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
@@ -10,27 +10,34 @@ export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
 	constructor(
 		private readonly path: string,
 		private readonly httpClient: HttpClient,
+		private readonly mapper: IMapperAPI<T, D>,
 	) {
 		this.urlAPI = `${this.API}/${this.path}`
 	}
 
-	getAll(filter?: any): Promise<T[]> {
-		return this.httpClient.get<T[]>(this.urlAPI).filters(filter).execute()
+	async getAll(filter?: any): Promise<T[]> {
+		const resp = await this.httpClient.get<D[]>(this.urlAPI).filters(filter).execute()
+		return resp.map(item => this.mapper.toModel(item))
 	}
 
-	getOne(id: string): Promise<T> {
-		return this.httpClient.get<T>(this.urlAPI).execute()
+	async getOne(id: string): Promise<T> {
+		const resp = await this.httpClient.get<D>(this.urlAPI).execute()
+		return this.mapper.toModel(resp)
 	}
 
-	create(payload: CreateDto<T>): Promise<T> {
-		return this.httpClient.post<T>(this.urlAPI).body(payload).execute()
+	async create(payload: CreateDto<T>): Promise<T> {
+		const body = this.mapper.toDTO(payload as any)
+		const resp = await this.httpClient.post<D>(this.urlAPI).body(body).execute()
+		return this.mapper.toModel(resp)
 	}
 
-	update(id: string, entity: UpdateDto<T>): Promise<T> {
-		return this.httpClient.put<T>(this.urlAPI).body(entity).execute()
+	async update(id: string, entity: UpdateDto<T>): Promise<T> {
+		const body = this.mapper.toDTO(entity as any)
+		const resp = await this.httpClient.put<D>(this.urlAPI).body(body).execute()
+		return this.mapper.toModel(resp)
 	}
 
-	delete(id: string): Promise<void> {
+	async delete(id: string): Promise<void> {
 		return this.httpClient.delete<void>(this.urlAPI).execute()
 	}
 }
