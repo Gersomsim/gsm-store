@@ -6,7 +6,7 @@ import { IProductResponseDto } from './product-response.dto'
 export class ProductApiMapper implements IMapperAPI<Product, IProductResponseDto> {
 	toModel(dto: IProductResponseDto): Product {
 		return new Product({
-			id: dto.id,
+			id: dto.id.toString(),
 			title: dto.title,
 			price: dto.price,
 			description: dto.description,
@@ -20,8 +20,9 @@ export class ProductApiMapper implements IMapperAPI<Product, IProductResponseDto
 	}
 
 	toDTO(model: Product): IProductResponseDto {
+		const id = Number(model.id)
 		return {
-			id: model.id,
+			id: id,
 			title: model.title,
 			price: model.price,
 			description: model.description,
