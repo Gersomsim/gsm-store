@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core'
 import { provideRouter } from '@angular/router'
 
-import { provideToastr } from 'ngx-toastr'
+import { ToastNoAnimation, provideToastr } from 'ngx-toastr'
 
 import { DIProvider } from '@infra/di/di.provider'
 
@@ -13,6 +13,7 @@ export const appConfig: ApplicationConfig = {
 		provideBrowserGlobalErrorListeners(),
 		provideRouter(routes),
 		provideToastr({
+			toastComponent: ToastNoAnimation,
 			timeOut: 2000,
 			positionClass: 'toast-top-right',
 			preventDuplicates: true,
