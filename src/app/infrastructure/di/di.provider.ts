@@ -1,7 +1,10 @@
 import { Provider } from '@angular/core'
 
-import { ProductImpRepository } from '@infra/repositories'
+import { CartImpRepository, ProductImpRepository } from '@infra/repositories'
 
-import { ProductToken } from './tokens'
+import { CartToken, ProductToken } from './tokens'
 
-export const DIProvider: Provider[] = [{ provide: ProductToken, useClass: ProductImpRepository }]
+export const DIProvider: Provider[] = [
+    { provide: ProductToken, useClass: ProductImpRepository },
+    { provide: CartToken, useClass: CartImpRepository },
+]
