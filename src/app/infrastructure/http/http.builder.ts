@@ -48,11 +48,11 @@ export class HttpBuilder<T> {
 		//Headers
 		const headers = new Headers()
 		headers.set('Content-Type', 'application/json')
+		headers.set('access-control-allow-origin', '*')
 		//options
 		const options: RequestInit = {
 			method: this._method,
 			headers: headers,
-			credentials: 'include',
 		}
 		//body
 		if (this._body && ['POST', 'PUT', 'PATCH'].includes(this._method)) {

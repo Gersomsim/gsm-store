@@ -1,10 +1,12 @@
+import { environment } from '@envs/environment'
+
 import { BaseRepository } from '@domain/repositories'
 
 import { CreateDto, IMapperAPI, UpdateDto } from '../../dto'
 import { HttpClient } from '../../http/http.client'
 
 export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
-	private API = ''
+	private API = environment.apiUrl
 	private urlAPI: string
 
 	constructor(
@@ -21,7 +23,8 @@ export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
 	}
 
 	async getOne(id: string): Promise<T> {
-		const resp = await this.httpClient.get<D>(this.urlAPI).execute()
+		const url = `${this.urlAPI}/${id}`
+		const resp = await this.httpClient.get<D>(url).execute()
 		return this.mapper.toModel(resp)
 	}
 
@@ -32,12 +35,14 @@ export abstract class BaseAdapter<T, D = any> implements BaseRepository<T> {
 	}
 
 	async update(id: string, entity: UpdateDto<T>): Promise<T> {
+		const url = `${this.urlAPI}/${id}`
 		const body = this.mapper.toDTO(entity as any)
-		const resp = await this.httpClient.put<D>(this.urlAPI).body(body).execute()
+		const resp = await this.httpClient.put<D>(url).body(body).execute()
 		return this.mapper.toModel(resp)
 	}
 
 	async delete(id: string): Promise<void> {
-		return this.httpClient.delete<void>(this.urlAPI).execute()
+		const url = `${this.urlAPI}/${id}`
+		return this.httpClient.delete<void>(url).execute()
 	}
 }

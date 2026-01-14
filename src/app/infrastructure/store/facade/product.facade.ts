@@ -1,3 +1,5 @@
+import { Injectable } from '@angular/core'
+
 import {
 	CreateProductUseCase,
 	DeleteProductUseCase,
@@ -11,6 +13,9 @@ import { Product } from '@domain/models'
 import { ProductState } from '../state/product.state'
 import { BaseFacade } from './common/base.facade'
 
+@Injectable({
+	providedIn: 'root',
+})
 export class ProductFacade extends BaseFacade<Product> {
 	constructor(
 		private readonly createUseCase: CreateProductUseCase,
