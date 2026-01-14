@@ -1,9 +1,9 @@
-import { BaseRepository as DomainRepository } from '@domain/repositories'
+import { BaseRepository } from '@domain/repositories'
 
 import { BaseAdapter } from '../../adapters/common/base.adapter'
 import { CreateDto, UpdateDto } from '../../dto'
 
-export abstract class BaseRepository<T> implements DomainRepository<T> {
+export abstract class BaseImpRepository<T> implements BaseRepository<T> {
 	constructor(private readonly _adapter: BaseAdapter<T>) {}
 
 	getAll(filter?: any): Promise<T[]> {
