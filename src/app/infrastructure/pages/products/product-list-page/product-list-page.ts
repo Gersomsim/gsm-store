@@ -17,4 +17,6 @@ export class ProductListPage {
 			return this.productFacade.loadAll()
 		},
 	})
+
+	detailLink = (id: string): string[] => [`/products/detail/${id}`]
 }
