@@ -1,0 +1,25 @@
+<div class="relative user-dropdown-container">
+	<button
+		(click)="toggleDropdown()"
+		class="relative flex items-center cursor-pointer hover:opacity-80 transition-opacity"
+		type="button"
+	>
+		<ng-content></ng-content>
+	</button>
+
+	<!-- Dropdown Menu -->
+	@if (isOpen()) {
+		<div
+			class="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none animate-in fade-in zoom-in-95 duration-100"
+		>
+			<div
+				class="py-1"
+				role="menu"
+				aria-orientation="vertical"
+				aria-labelledby="user-menu-button"
+			>
+				<ng-content select="[dropdown-item]"></ng-content>
+			</div>
+		</div>
+	}
+</div>

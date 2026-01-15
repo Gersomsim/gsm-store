@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core'
 
-import { LucideAngularModule, LucideIconData, StarIcon, XIcon } from 'lucide-angular'
+import { LucideAngularModule, LucideIconData, MenuIcon, StarIcon, StoreIcon, XIcon } from 'lucide-angular'
 
 import { IconType } from './icon-type'
 
@@ -17,6 +17,8 @@ export class UiIcon {
 		const icons: Record<IconType, LucideIconData> = {
 			star: StarIcon,
 			x: XIcon,
+			menu: MenuIcon,
+			store: StoreIcon,
 		}
 
 		return icons[this.type()]

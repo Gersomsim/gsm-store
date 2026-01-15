@@ -1,1 +1,1 @@
-export type IconType = 'star' | 'x'
+export type IconType = 'star' | 'x' | 'menu' | 'store'
